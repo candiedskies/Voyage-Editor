@@ -8,6 +8,17 @@ services:
     user: "1000:1000"
     # host networking: it binds Editor.Port directly
     network_mode: host
+    # Memory limit: 256 MiB (Node + build artifact).
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+    # Log rotation: keep last 5 files, 10 MB each.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     volumes:
       # The assets folder the extractor made, shared with Voyage-Client and Voyage-Server. The editor only reads it,
       # except its customs folder, where publishing writes (so it is mounted writable).
